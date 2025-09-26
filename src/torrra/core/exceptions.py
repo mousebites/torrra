@@ -14,3 +14,8 @@ class ProwlarrConnectionError(Exception):
     """Raised when Prowlarr is unreachable or misconfigured."""
 
     pass
+
+class SabnzbdConnectionError(Exception):
+    """Raised when SABnzbd is unreachable or misconfigured."""
+
+    pass

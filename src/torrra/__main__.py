@@ -50,6 +50,36 @@ def prowlarr(url: str | None, api_key: str | None, no_cache: bool):
         no_cache=no_cache,
     )
 
+@cli.command(help="Configure Prowlarr indexer + SABnzbd downloader for added Usenet support.")
+@click.option("--prowlarr-url", required=True, help="Prowlarr server URL, e.g. http://localhost:9696")
+@click.option("--prowlarr-api-key", required=True, help="Prowlarr API key")
+@click.option("--sab-url", required=True, help="SABnzbd server URL, e.g. http://localhost:8080")
+@click.option("--sab-api-key", required=True, help="SABnzbd API key")
+def prowlarr_sabnzbd(
+    prowlarr_url: str,
+    prowlarr_api_key: str,
+    sab_url: str,
+    sab_api_key: str,
+) -> None:
+    from torrra.utils.indexer import handle_indexer_command
+    from torrra.utils.downloader import handle_downloader_command
+
+    handle_indexer_command(
+        name="prowlarr",
+        indexer_cls_str="torrra.indexers.prowlarr.ProwlarrIndexer",
+        connection_error_cls_str="torrra.core.exceptions.ProwlarrConnectionError",
+        url=prowlarr_url,
+        api_key=prowlarr_api_key,
+        no_cache=False,
+    )
+
+    handle_downloader_command(
+        name="sabnzbd",
+        client_cls_str="torrra.utils.sabnzbd.SabnzbdClient",
+        connection_error_cls_str="torrra.core.exceptions.SabnzbdConnectionError",
+        url=sab_url,
+        api_key=sab_api_key,
+    )
 
 # ========== CONFIG ==========
 
